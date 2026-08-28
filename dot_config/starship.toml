@@ -1,0 +1,80 @@
+# ~/.config/starship.toml
+
+# 明确控制显示顺序
+format = """
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$nix_shell\
+$python\
+$cmd_duration\
+$status\
+$line_break\
+$character"""
+
+# 当前目录
+[directory]
+style = "bold cyan"
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style) "
+
+# Git 分支
+[git_branch]
+symbol = "git:"
+style = "bold purple"
+format = "[$symbol$branch]($style) "
+
+# Git 工作区状态
+[git_status]
+style = "bold yellow"
+format = "([$all_status$ahead_behind]($style) )"
+
+conflicted = "="
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇕"
+untracked = "?"
+stashed = "$"
+modified = "!"
+staged = "+"
+renamed = "»"
+deleted = "✘"
+
+# Nix devShell
+[nix_shell]
+symbol = "❄ "
+style = "bold blue"
+format = "[$symbol$state]($style) "
+
+# Python
+[python]
+symbol = "🐍 "
+style = "bold yellow"
+version_format = "${raw}"
+format = "[$symbol$version]($style) "
+
+# 只有命令超过 2 秒才显示耗时
+[cmd_duration]
+min_time = 2000
+style = "bold yellow"
+format = "took [$duration]($style) "
+
+# 上一条命令失败时显示 exit code
+[status]
+disabled = false
+symbol = "✗ "
+style = "bold red"
+format = "[$symbol$status]($style) "
+
+# SSH 时显示 hostname，本地不显示
+[hostname]
+ssh_only = true
+style = "bold green"
+format = "[$ssh_symbol$hostname]($style) "
+
+# 最后的输入符号
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
