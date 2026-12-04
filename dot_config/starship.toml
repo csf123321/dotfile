@@ -78,3 +78,18 @@ format = "[$ssh_symbol$hostname]($style) "
 [character]
 success_symbol = "[❯](bold green)"
 error_symbol = "[❯](bold red)"
+
+# 当前shell启用了代理环境变量的时候展示
+[custom.proxy]
+when = 'test -n "$http_proxy$https_proxy$HTTP_PROXY$HTTPS_PROXY$all_proxy$ALL_PROXY"'
+symbol = "🌐 "
+style = "bold green"
+format = "[${symbol}In_proxy]($style)"
+
+# 当前 Shell 未启用代理环境变量时显示警告
+[custom.no_proxy]
+when = 'test -z "$http_proxy$https_proxy$HTTP_PROXY$HTTPS_PROXY$all_proxy$ALL_PROXY"'
+symbol = "⚠ "
+style = "bold red"
+format = "[${symbol}no-proxy]($style) "
+
